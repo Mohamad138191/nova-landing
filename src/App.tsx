@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import fa from '../public/locales/fa.json';
 
 /* ---------- Helpers ---------- */
 const useDarkMode = () => {
@@ -32,112 +33,11 @@ const useScrollReveal = () => {
 };
 
 /* ---------- Data ---------- */
-const features = [
-  {
-    title: 'Lightning Fast',
-    desc: 'Edge-optimized architecture ensures sub-second load times globally.',
-    icon: '⚡',
-  },
-  {
-    title: 'Secure by Design',
-    desc: 'Enterprise-grade encryption and zero-trust networking baked in.',
-    icon: '🔒',
-  },
-  {
-    title: 'Real-time Analytics',
-    desc: 'Live dashboards that turn raw data into actionable insights.',
-    icon: '📊',
-  },
-  {
-    title: 'Seamless Integrations',
-    desc: 'Connect with 200+ tools and services via native connectors.',
-    icon: '🔗',
-  },
-  {
-    title: 'AI-Powered',
-    desc: 'Smart automation that learns from your workflows over time.',
-    icon: '🧠',
-  },
-  {
-    title: 'Global Scale',
-    desc: 'Deploy to 30+ regions with one click and zero config.',
-    icon: '🌍',
-  },
-];
-
-const stats = [
-  { value: '12M+', label: 'Active Users' },
-  { value: '99.99%', label: 'Uptime SLA' },
-  { value: '200+', label: 'Integrations' },
-  { value: '150', label: 'Countries' },
-];
-
-const plans = [
-  {
-    name: 'Starter',
-    price: '$0',
-    period: 'forever',
-    features: ['Up to 5 projects', 'Basic analytics', 'Community support', '1 GB storage'],
-    cta: 'Get Started',
-    highlighted: false,
-  },
-  {
-    name: 'Pro',
-    price: '$29',
-    period: 'per month',
-    features: ['Unlimited projects', 'Advanced analytics', 'Priority support', '50 GB storage', 'Custom domains'],
-    cta: 'Start Free Trial',
-    highlighted: true,
-  },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    period: 'contact us',
-    features: ['Dedicated instance', 'SLA guarantee', '24/7 support', 'Unlimited storage', 'SSO & SAML'],
-    cta: 'Contact Sales',
-    highlighted: false,
-  },
-];
-
-const testimonials = [
-  {
-    name: 'Sarah Chen',
-    role: 'CEO, TechFlow',
-    quote: 'NOVA transformed how we ship products. The performance is unmatched.',
-    avatar: 'SC',
-  },
-  {
-    name: 'Marcus Rivera',
-    role: 'CTO, ScaleUp',
-    quote: 'Integration took minutes, not weeks. Our team loves it.',
-    avatar: 'MR',
-  },
-  {
-    name: 'Aisha Patel',
-    role: 'Founder, Lumina',
-    quote: 'Beautiful UI, powerful features. Best decision we made this year.',
-    avatar: 'AP',
-  },
-];
-
-const faqs = [
-  {
-    q: 'Is there a free trial?',
-    a: 'Yes! The Pro plan includes a 14-day free trial with no credit card required.',
-  },
-  {
-    q: 'Can I cancel anytime?',
-    a: 'Absolutely. You can cancel your subscription at any time from your account settings.',
-  },
-  {
-    q: 'Do you offer enterprise plans?',
-    a: 'Yes, our Enterprise plan includes dedicated support, SSO, and custom SLAs. Contact sales for details.',
-  },
-  {
-    q: 'What payment methods do you accept?',
-    a: 'We accept all major credit cards, PayPal, and bank transfers for enterprise customers.',
-  },
-];
+const features = fa.features;
+const stats = fa.stats;
+const plans = fa.plans;
+const testimonials = fa.testimonials;
+const faqs = fa.faqs;
 
 /* ---------- Components ---------- */
 const Header: React.FC<{ dark: boolean; toggle: () => void }> = ({ dark, toggle }) => (
@@ -151,19 +51,19 @@ const Header: React.FC<{ dark: boolean; toggle: () => void }> = ({ dark, toggle 
       </a>
       <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="#features" className="hover:text-[var(--accent)] transition-colors">
-          Features
+          {fa.nav.features}
         </a>
         <a href="#benefits" className="hover:text-[var(--accent)] transition-colors">
-          Benefits
+          {fa.nav.benefits}
         </a>
         <a href="#pricing" className="hover:text-[var(--accent)] transition-colors">
-          Pricing
+          {fa.nav.pricing}
         </a>
         <a href="#testimonials" className="hover:text-[var(--accent)] transition-colors">
-          Testimonials
+          {fa.nav.testimonials}
         </a>
         <a href="#faq" className="hover:text-[var(--accent)] transition-colors">
-          FAQ
+          {fa.nav.faq}
         </a>
       </nav>
       <div className="flex items-center gap-4">
@@ -174,7 +74,7 @@ const Header: React.FC<{ dark: boolean; toggle: () => void }> = ({ dark, toggle 
         >
           {dark ? '🌙' : '☀️'}
         </button>
-        <button className="hidden md:inline-block btn btn-accent text-sm">Get Started</button>
+        <button className="hidden md:inline-block btn btn-accent text-sm">{fa.nav.getStarted}</button>
       </div>
     </div>
   </header>
@@ -190,19 +90,17 @@ const Hero: React.FC = () => (
     <div className="container mx-auto px-6 text-center relative z-10">
       <div className="reveal opacity-0 translate-y-8 transition-all duration-700">
         <span className="inline-block px-4 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--accent)] mb-6">
-          ✨ The next generation platform
+          {fa.hero.badge}
         </span>
         <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
-          Build faster. <br />
-          <span className="text-[var(--accent)]">Scale smarter.</span>
+          {fa.hero.title}
         </h1>
         <p className="text-lg md:text-xl text-[var(--muted)] max-w-2xl mx-auto mb-8">
-          NOVA gives your team the tools to ship world-class software in record time.
-          Beautiful by default, powerful under the hood.
+          {fa.hero.subtitle}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="btn btn-accent">Start Free Trial</button>
-          <button className="btn btn-outline">Watch Demo</button>
+          <button className="btn btn-accent">{fa.hero.startFreeTrial}</button>
+          <button className="btn btn-outline">{fa.hero.watchDemo}</button>
         </div>
       </div>
 
@@ -239,9 +137,9 @@ const Features: React.FC = () => (
   <section id="features" className="section">
     <div className="container">
       <div className="text-center mb-12 reveal opacity-0 translate-y-8 transition-all duration-700">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Everything you need</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">{fa.featuresSection.title}</h2>
         <p className="text-[var(--muted)] max-w-xl mx-auto">
-          Powerful features designed for modern teams.
+          {fa.featuresSection.subtitle}
         </p>
       </div>
       <div className="grid">
@@ -251,7 +149,7 @@ const Features: React.FC = () => (
             className="card reveal opacity-0 translate-y-8 transition-all duration-700"
             style={{ transitionDelay: `${i * 100}ms` }}
           >
-            <div className="text-3xl mb-4">{f.icon}</div>
+            <div className="text-3xl mb-4">{['⚡','🔒','📊','🔗','🧠','🌍'][i]}</div>
             <h3 className="text-xl font-semibold mb-2">{f.title}</h3>
             <p className="text-[var(--muted)]">{f.desc}</p>
           </div>
@@ -266,17 +164,12 @@ const Benefits: React.FC = () => (
     <div className="container">
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div className="reveal opacity-0 translate-x-[-2rem] transition-all duration-700">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Why teams choose NOVA</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{fa.benefitsSection.title}</h2>
           <p className="text-[var(--muted)] mb-6">
-            From startups to enterprises, NOVA adapts to your workflow and grows with you.
+            {fa.benefitsSection.subtitle}
           </p>
           <ul className="space-y-4">
-            {[
-              'Deploy in minutes, not days',
-              '99.99% uptime guarantee',
-              '24/7 expert support',
-              'Automatic scaling & backups',
-            ].map((b, i) => (
+            {fa.benefits.map((b, i) => (
               <li key={i} className="flex items-center gap-3">
                 <span className="w-6 h-6 rounded-full bg-[var(--accent)]/20 text-[var(--accent)] flex items-center justify-center text-sm">
                   ✓
@@ -326,9 +219,9 @@ const Pricing: React.FC = () => (
   <section id="pricing" className="section bg-[var(--card)]">
     <div className="container">
       <div className="text-center mb-12 reveal opacity-0 translate-y-8 transition-all duration-700">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Simple, transparent pricing</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">{fa.pricingSection.title}</h2>
         <p className="text-[var(--muted)] max-w-xl mx-auto">
-          Choose the plan that fits your needs.
+          {fa.pricingSection.subtitle}
         </p>
       </div>
       <div className="grid md:grid-cols-3 gap-8">
@@ -366,7 +259,7 @@ const Testimonials: React.FC = () => (
   <section id="testimonials" className="section">
     <div className="container">
       <div className="text-center mb-12 reveal opacity-0 translate-y-8 transition-all duration-700">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Loved by teams worldwide</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">{fa.testimonialsSection.title}</h2>
       </div>
       <div className="grid md:grid-cols-3 gap-8">
         {testimonials.map((t, i) => (
@@ -378,7 +271,7 @@ const Testimonials: React.FC = () => (
             <p className="text-[var(--muted)] mb-6 italic">“{t.quote}”</p>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[var(--accent)]/20 text-[var(--accent)] flex items-center justify-center font-bold">
-                {t.avatar}
+                {['SC','MR','AP'][i]}
               </div>
               <div>
                 <div className="font-semibold">{t.name}</div>
@@ -398,7 +291,7 @@ const Faq: React.FC = () => {
     <section id="faq" className="section bg-[var(--card)]">
       <div className="container max-w-3xl">
         <div className="text-center mb-12 reveal opacity-0 translate-y-8 transition-all duration-700">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{fa.faqSection.title}</h2>
         </div>
         <div className="space-y-4">
           {faqs.map((f, i) => (
@@ -432,36 +325,36 @@ const Footer: React.FC = () => (
             NOVA
           </div>
           <p className="text-[var(--muted)] text-sm">
-            The modern platform for ambitious teams.
+            {fa.footer.description}
           </p>
         </div>
         <div>
-          <h4 className="font-semibold mb-4">Product</h4>
+          <h4 className="font-semibold mb-4">{fa.footer.product}</h4>
           <ul className="space-y-2 text-sm text-[var(--muted)]">
-            <li><a href="#features" className="hover:text-[var(--accent)]">Features</a></li>
-            <li><a href="#pricing" className="hover:text-[var(--accent)]">Pricing</a></li>
-            <li><a href="#benefits" className="hover:text-[var(--accent)]">Benefits</a></li>
+            <li><a href="#features" className="hover:text-[var(--accent)]">{fa.footer.features}</a></li>
+            <li><a href="#pricing" className="hover:text-[var(--accent)]">{fa.footer.pricing}</a></li>
+            <li><a href="#benefits" className="hover:text-[var(--accent)]">{fa.footer.benefits}</a></li>
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-4">Company</h4>
+          <h4 className="font-semibold mb-4">{fa.footer.company}</h4>
           <ul className="space-y-2 text-sm text-[var(--muted)]">
-            <li><a href="#" className="hover:text-[var(--accent)]">About</a></li>
-            <li><a href="#" className="hover:text-[var(--accent)]">Blog</a></li>
-            <li><a href="#" className="hover:text-[var(--accent)]">Careers</a></li>
+            <li><a href="#" className="hover:text-[var(--accent)]">{fa.footer.about}</a></li>
+            <li><a href="#" className="hover:text-[var(--accent)]">{fa.footer.blog}</a></li>
+            <li><a href="#" className="hover:text-[var(--accent)]">{fa.footer.careers}</a></li>
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-4">Legal</h4>
+          <h4 className="font-semibold mb-4">{fa.footer.legal}</h4>
           <ul className="space-y-2 text-sm text-[var(--muted)]">
-            <li><a href="#" className="hover:text-[var(--accent)]">Privacy</a></li>
-            <li><a href="#" className="hover:text-[var(--accent)]">Terms</a></li>
-            <li><a href="#" className="hover:text-[var(--accent)]">Security</a></li>
+            <li><a href="#" className="hover:text-[var(--accent)]">{fa.footer.privacy}</a></li>
+            <li><a href="#" className="hover:text-[var(--accent)]">{fa.footer.terms}</a></li>
+            <li><a href="#" className="hover:text-[var(--accent)]">{fa.footer.security}</a></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-[var(--border)] pt-8 text-center text-sm text-[var(--muted)]">
-        © {new Date().getFullYear()} NOVA. All rights reserved.
+        {fa.footer.copyright.replace('{year}', String(new Date().getFullYear()))}
       </div>
     </div>
   </footer>
@@ -475,7 +368,7 @@ const App: React.FC = () => {
   const toggleTheme = () => setDark(!dark);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]" dir="rtl">
       <Header dark={dark} toggle={toggleTheme} />
       <main>
         <Hero />
