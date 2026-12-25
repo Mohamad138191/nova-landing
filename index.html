@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NOVA – Modern SaaS Landing Page" />
+    <title>NOVA – Modern SaaS Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --card: #16161f;
+        --border: #2a2a3a;
+        --accent: #00d4aa;
+        --muted: #6b6b80;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg);
+        color: #eaeaea;
+        margin: 0;
+        overflow-x: hidden;
+      }
+      .bg-pattern {
+        background-image: url('/assets/shapes.svg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .dark-body {
+        background-color: #0a0a0f;
+      }
+      .light-body {
+        --bg: #f8f9fa;
+        --card: #ffffff;
+        --border: #e0e0e0;
+        --accent: #00a37f;
+        --muted: #7a7a8c;
+        color: #111;
+      }
+      .light-mode * {
+        color: #111 !important;
+      }
+      .light-mode .accent {
+        color: #00a37f !important;
+      }
+      .hero-shape {
+        position: absolute;
+        border-radius: 50% 0 50% 0;
+        filter: blur(80px);
+        opacity: 0.6;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+      }
+      .btn-accent {
+        background: var(--accent);
+        color: #0a0a0f;
+        border: none;
+      }
+      .btn-accent:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--accent);
+        border: 2px solid var(--accent);
+      }
+      .btn-outline:hover {
+        background: var(--accent);
+        color: #0a0a0f;
+      }
+      .section {
+        padding: 6rem 2rem;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 768px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 2rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+      }
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
