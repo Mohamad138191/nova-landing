@@ -378,6 +378,42 @@ const App: React.FC = () => {
         <Pricing />
         <Testimonials />
         <Faq />
+      <section id="expansion" className="section bg-[var(--card)]">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-1 gap-8">
+            <div>
+              <h2 className="text-3xl font-bold mb-4">{fa.howItWorks.title}</h2>
+              <div className="grid md:grid-cols-3 gap-4">
+                {fa.howItWorks.steps.map((s, i) => (
+                  <div key={i} className="p-4 border rounded">
+                    <h3 className="font-semibold">{s.title}</h3>
+                    <p className="text-[var(--muted)] mt-2">{s.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold mb-4">{fa.useCases.title}</h2>
+              <div className="grid md:grid-cols-2 gap-4">
+                {fa.useCases.items.map((u, i) => (
+                  <div key={i} className="p-4 border rounded">
+                    <h3 className="font-semibold">{u.title}</h3>
+                    <p className="text-[var(--muted)] mt-2">{u.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold mb-4">{fa.productCapabilities.title}</h2>
+              <ul className="list-disc list-inside space-y-2">
+                {fa.productCapabilities.features.map((f) => (
+                  <li key={f} className="text-[var(--muted)]">{f}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
       </main>
       <Footer />
     </div>
